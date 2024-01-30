@@ -60,11 +60,11 @@ This is how the module will be loaded:
 `# Construct the absolute path to the toolkit directory`  
 `wtde_directory = os.path.abspath(os.path.join(script_dir, "../vendor_custom/Addys-Guitar-Hero-Toolkit"))`  
 `try:`  
-    `# Now import the module`  
-    `import toolkit_functions as WTDE`  
+    `# Now import the module`  
+    `import toolkit_functions as WTDE`  
 `except ImportError as e:`  
-    `logging.error(f"Error importing toolkit_functions: {e}")`  
-    `raise  # Raise the ImportError to indicate the failure`  
+    `logging.error(f"Error importing toolkit_functions: {e}")`  
+    `raise  # Raise the ImportError to indicate the failure`  
 
 Your module can employ a class structure or not, it doesn't matter
 
