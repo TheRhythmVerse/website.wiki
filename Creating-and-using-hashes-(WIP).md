@@ -34,4 +34,26 @@ We have 3 kinds of hashes and 2 methods of identification. We hash both the game
 ## Game files hash
 This is the most reliable hash to use when accessing the Rhythmverse API. Always use this hash when you have control of both the gameplay file and the configuration file.
 ## Gameplay file hash
-As a general rule, the gameplay file itself is a very good predictor of which song and authoring the game files are from, so when it comes to acquiring information from the RhythmVerse for scoring purposes, it can be reliable enough. 
+As a general rule, the gameplay file itself is a very good predictor of which song and authoring the game files are from, so when it comes to acquiring information from the RhythmVerse for scoring purposes, it can be reliable enough. However, it isn't a completely reliable predictor of a release. Two releases might share the same identical gameplay files because they come from 2 creators and the only difference could be in album artwork, etc. For that reason, the configuration file is used to compose the game files hash: it includes information on the creator.
+
+# Creating hashes to provide to Rhythmverse API
+To make a call to the RhythmVerse API to get information based on content you have you need a hash. Here is how you can calculate hashes in various coding languages. The code assumes you already have extracted the gameplay file and the configuration file (if available for the format): because this depends on format, platform and your code logic that part is outside the scope of this guide.
+
+### PHP
+`// Initialize the gamefile_hash hash`  
+`$gamefile_hash = hash_init('md5');`  
+
+`// Provide a gameplay_file_path and create the gameplay file hash, which is mandatory`  
+`$gameplay_file_MD5 = md5_file($gameplay_file_path);`  
+
+`// Update the gamefile_hash with the mandatory gameplay file hash`  
+`hash_update($gamefile_hash, $gameplay_file_MD5);`  
+
+`// If the file format uses a configuration file, you must hash it`  
+`if(isset($configuration_file_path)){`  
+    `$configuration_file_MD5 = md5_file($configuration_file_path);`  
+    `hash_update($gamefile_hash, $configuration_file_MD5);`  
+`}`  
+
+`// Finalize the gamefile_hash hash`  
+`$gamefile_MD5 = hash_final($gamefile_hash );`  
