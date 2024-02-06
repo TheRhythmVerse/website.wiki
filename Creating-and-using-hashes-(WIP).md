@@ -37,7 +37,7 @@ This is the most reliable hash to use when accessing the Rhythmverse API. Always
 As a general rule, the gameplay file itself is a very good predictor of which song and authoring the game files are from, so when it comes to acquiring information from the RhythmVerse for scoring purposes, it can be reliable enough. However, it isn't a completely reliable predictor of a release. Two releases might share the same identical gameplay files because they come from 2 creators and the only difference could be in album artwork, etc. For that reason, the configuration file is used to compose the game files hash: it includes information on the creator.
 
 # Creating hashes to provide to Rhythmverse API
-To make a call to the RhythmVerse API to get information based on content you have you need a hash. Here is how you can calculate hashes in various coding languages. The code assumes you already have extracted the gameplay file and the configuration file (if available for the format): because this depends on format, platform and your code logic that part is outside the scope of this guide.
+To make a call to the RhythmVerse API to get information based on content you have you need a hash. Here is how you can calculate hashes in various coding languages. The code assumes you already have extracted the gameplay file and the configuration file (if available for the format): because this depends on format, platform and your code logic that part is outside the scope of this guide. You can use this code in a method or function and return the hashes, of course.
 
 ### PHP
 `// Initialize the gamefile_hash hash`  
@@ -51,9 +51,64 @@ To make a call to the RhythmVerse API to get information based on content you ha
 
 `// If the file format uses a configuration file, you must hash it`  
 `if(isset($configuration_file_path)){`  
-    `$configuration_file_MD5 = md5_file($configuration_file_path);`  
-    `hash_update($gamefile_hash, $configuration_file_MD5);`  
+    `    $configuration_file_MD5 = md5_file($configuration_file_path);`  
+    `    hash_update($gamefile_hash, $configuration_file_MD5);`  
 `}`  
 
 `// Finalize the gamefile_hash hash`  
 `$gamefile_MD5 = hash_final($gamefile_hash );`  
+
+### Python
+`import hashlib`  
+
+`# Initialize the gamefile_hash hash`  
+`gamefile_hash = hashlib.md5()`  
+
+`# Provide a gameplay_file_path and create the gameplay file hash, which is mandatory`  
+`with open(gameplay_file_path, 'rb') as file:`  
+`gameplay_file_MD5 = hashlib.md5(file.read()).hexdigest()`  
+    
+`# Update the gamefile_hash with the mandatory gameplay file hash`  
+`gamefile_hash.update(gameplay_file_MD5.encode('utf-8'))`  
+
+`# If the file format uses a configuration file, you must hash it`  
+`try:`  
+    `    with open(configuration_file_path, 'rb') as file:`  
+        `        configuration_file_MD5 = hashlib.md5(file.read()).hexdigest()`  
+    `    # Update the gamefile_hash with the configuration file hash`  
+    `    gamefile_hash.update(configuration_file_MD5.encode('utf-8'))`  
+`except NameError:`  
+    `    # configuration_file_path is not set`  
+    `    pass`  
+
+`# Finalize the gamefile_hash hash`  
+`gamefile_MD5 = gamefile_hash.hexdigest()`  
+
+### TypeScript
+`import { createHash } from 'crypto';`  
+`import { readFileSync } from 'fs';`  
+
+`// Provide a gameplay_file_path and create the gameplay file hash, which is mandatory`  
+`const gameplayFileMD5 = (filePath: string): string => {`  
+    `    const fileBuffer = readFileSync(filePath);`  
+    `    return createHash('md5').update(fileBuffer).digest('hex');`  
+`};`  
+
+`// Initialize the gamefile_hash hash`  
+`const gamefileHash = createHash('md5');`  
+
+`// Assume gameplay_file_path is defined somewhere`  
+`const gameplay_file_path: string = 'path/to/gameplay/file';`  
+`const gameplayFileMD5Hex = gameplayFileMD5(gameplay_file_path);`  
+`gamefileHash.update(gameplayFileMD5Hex);`  
+
+`// If the file format uses a configuration file, you must hash it`  
+`let configurationFileMD5Hex: string | undefined = undefined;`  
+`const configuration_file_path: string | undefined = 'path/to/configuration/file'; // or undefined if not used`  
+`if (configuration_file_path) {`  
+    `    configurationFileMD5Hex = gameplayFileMD5(configuration_file_path);`  
+    `    gamefileHash.update(configurationFileMD5Hex);`  
+`}`  
+
+`// Finalize the gamefile_hash hash`  
+`const gamefileMD5 = gamefileHash.digest('hex');`  
