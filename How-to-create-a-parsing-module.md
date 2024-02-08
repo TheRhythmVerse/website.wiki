@@ -76,7 +76,7 @@ Your module will be fed a full path to a local file (or files if more than one i
 ## File formats
 Make sure your module can load any format the game supports. If the game supports loading .zip and .7z, your module should support both. If it doesn't, please let me know
 ## Methods to expose
-Your module needs to expose 2 main methods: validate and parse.
+Your module needs to expose 3 main methods: validate, parse and extract.
 ### Validate
 This method takes care of telling whether the file your module is handling is actually a valid file for the format you're handling. This method doesn't need to actually parse the file unless parsing is essential to validating. 
 
@@ -91,3 +91,6 @@ This method takes care of extracting information from the file. The response for
 1. Pass all availabe information, it will be the RhythmVerse's parser library job to filter out what not needed
 2. Pass the `ini` section of the response package in a dictionary format
 3. Communicate the structure you use so that the parser library can be properly coded on our part
+
+### Extract
+This method takes care of extracting game files from the container. This is very straightforward and the module simply needs to return the requested file.
