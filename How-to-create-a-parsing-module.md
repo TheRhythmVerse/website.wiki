@@ -7,7 +7,7 @@ The RhythmVerse is built so that we can plug in modules to parse game file any k
 ### Maximum version
 Don't go over Python 3.9 unless you absolutely need a package that is only compatible with a higher version. Inform me if this is the case as soon as you find out you need this.
 ### Needs to be run via Flask
-Because the RhythmVerse is largely built on PHP, Python modules will be access using Flask as a server and the corresponding end points. This is what such an end point looks like in the Flask script file:
+Because the RhythmVerse is largely built on PHP, Python modules will be accessed using Flask as a server and the corresponding end points. This is what such an end point looks like in the Flask script file:
 
 `@app.route('/parse/config/wtde', methods = ['GET', 'POST'])`  
 `def parse_config_wtde():`  
