@@ -1,22 +1,22 @@
 Hashes are a way to univocally identify content over the RhythmVerse. They are primarily used to pull data from the API. Their purpose is to identify content for gameplay purposes.
 
-First of all, some terminology:
-**Container**
-It's the format in which the files used by the game are stored. It can be a file, like a .zip file, or a directory uncompressed
-**Game files**
-A generic description for what a game loads and let players play, the content of the container
-**Song**
-A recording the game file is based on
-**Release**
-A unique entity for a game file. Each game file has one release and can have multiple updates
-**Version**
-An update to a game file for a release
-**Gameplay file**
-This is the data file that contains information needed by the game for gameplay purposes: the notes the players must hit, the lyrics, etc.
-**Configuration file**
-This is the data file that contains information needed by the game to describe the content: song title, artist, creator, etc.
-**Authoring**
-The way a chart has been authored on all difficulties
+First of all, some terminology:  
+**Container**  
+It's the format in which the files used by the game are stored. It can be a file, like a .zip file, or a directory uncompressed  
+**Game files**  
+A generic description for what a game loads and let players play, the content of the container  
+**Song**  
+A recording the game file is based on  
+**Release**  
+A unique entity for a game file. Each game file has one release and can have multiple updates  
+**Version**  
+An update to a game file for a release  
+**Gameplay file**  
+This is the data file that contains information needed by the game for gameplay purposes: the notes the players must hit, the lyrics, etc.  
+**Configuration file**  
+This is the data file that contains information needed by the game to describe the content: song title, artist, creator, etc.  
+**Authoring**  
+The way a chart has been authored on all difficulties  
 
 # Challenges of creating a hash
 Creating a unique hash for a file carries a set of challenges. 
